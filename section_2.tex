@@ -1,0 +1,51 @@
+\section{Antecedentes y Estado del Arte}
+
+Aunque los sistemas de refrigeración convencionales han servido de base durante décadas, la densidad de potencia actual en dispositivos electrónicos y estructuras energéticas exige soluciones que superen con creces sus limitaciones. Particularmente llamativo resulta el auge de los disipadores de calor basados en microcanales, cuya trayectoria ilustra tanto avances notables como brechas persistentes en eficiencia energética estructural.
+
+\subsection{Evolución de Heat Sinks Microcanales}
+
+Los orígenes de los microchannel heat sinks (MCHS) se remontan a los trabajos pioneros de los años ochenta, pero su maduración real ha ocurrido en las últimas dos décadas. Yu et al. ofrecen en su revisión comprehensiva un panorama que revela cómo estos dispositivos han evolucionado desde geometrías rectangulares simples hacia configuraciones complejas capaces de manejar flujos térmicos superiores a 1000 W/cm² con caídas de presión controladas \cite{Yu2024_MCHS_Review}. 
+
+En etapas tempranas, el foco principal radicaba en maximizar el área de intercambio térmico mediante la reducción del diámetro hidráulico. Sin embargo, esta aproximación trajo consigo incrementos drásticos en la resistencia hidráulica, un trade-off que aún hoy condiciona muchos diseños. Resulta revelador observar cómo la integración de manufactura aditiva ha permitido explorar canales con secciones variables y superficies rugosas controladas, mejorando el coeficiente de transferencia de calor en un 20-40\% según múltiples estudios compilados. No obstante, cabe matizar que muchos de estos beneficios se diluyen cuando se escala el sistema a aplicaciones estructurales reales, donde las restricciones de peso y volumen cobran protagonismo.
+
+Uno de los desafíos persistentes que surge al analizar esta evolución es la brecha entre rendimiento térmico ideal y eficiencia energética global. Lejos de ser un asunto resuelto, la literatura reciente sugiere que los MCHS tradicionales consumen una fracción significativa de la energía del sistema en bombeo, reduciendo así la ganancia neta de eficiencia.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig2.png}
+\caption{Evolución temporal de publicaciones sobre microcanales para gestión térmica (datos hasta 2026).}
+\label{fig:evolucion_publicaciones}
+\end{figure}
+
+\subsection{Técnicas de Optimización Topológica}
+
+Resulta especialmente prometedor el giro hacia enfoques inspirados en la naturaleza para superar las limitaciones geométricas convencionales. Wang y colaboradores demuestran en su trabajo reciente cómo estructuras biomiméticas, inspiradas en redes vasculares y fractales arbóreos, logran distribuciones de temperatura más uniformes y reducciones de hasta 35\% en la resistencia térmica total respecto a diseños rectangulares optimizados convencionalmente \cite{Wang2025_Biomimetic}.
+
+Estas técnicas de optimización topológica van más allá de la mera parametrización de dimensiones. Emplean algoritmos genéticos, métodos de nivel-set y aprendizaje profundo para generar topologías orgánicas que minimizan simultáneamente energía de bombeo y gradientes térmicos. En muchos casos estudiados, las configuraciones resultantes exhiben manifolds ramificados que imitan el sistema circulatorio humano, logrando un balance notable entre uniformidad térmica y pérdida de carga.
+
+Aun así, no todo es ventajoso. La complejidad manufacturera de estas topologías optimizadas plantea interrogantes sobre su viabilidad a escala industrial, especialmente cuando se integran en componentes estructurales que deben soportar cargas mecánicas adicionales.
+
+\subsection{Enfriamiento Monofásico vs Bifásico}
+
+La elección entre regímenes monofásico y bifásico representa uno de los puntos de inflexión más críticos en el diseño de sistemas microcanal. Mientras el flujo monofásico ofrece predictibilidad y estabilidad operativa, el bifásico aprovecha el cambio de fase para alcanzar coeficientes de transferencia de calor sustancialmente superiores, a menudo superando en un factor de 3-5 al modo líquido simple \cite{Yu2024_MCHS_Review}.
+
+Gu et al. exploran geometrías combinadas de manifold que intentan mitigar las inestabilidades inherentes al flujo bifásico, logrando una mejora en la disipación térmica sin penalizar excesivamente la caída de presión \cite{Gu2025_Microchannel}. Sus resultados cuantitativos muestran que configuraciones híbridas pueden mantener flujos estables incluso cerca de la condición de dry-out, un avance significativo.
+
+Complementariamente, Sharma y su equipo contextualizan estos desafíos dentro de la integración 3D heterogénea, donde los stacks multicapa exacerban problemas de distribución de refrigerante y acumulación de vapor \cite{Sharma2026_3DHI_Thermal}. En sistemas avanzados, el enfriamiento bifásico tiende a ofrecer mayor potencial de eficiencia energética estructural, aunque requiere controles más sofisticados y materiales compatibles con ebullición sostenida.
+
+\begin{table}[h]
+\centering
+\caption{Comparativa de rendimiento entre configuraciones microcanal representativas.}
+\label{tab:comparativa_rendimiento}
+\begin{tabular}{lccc}
+\hline
+Configuración & HTC (kW/m²K) & $\Delta P$ (kPa) & Eficiencia energética (\%) \\
+\hline
+Monofásico rectangular & 15-25 & 50-120 & 68-75 \\
+Bifásico optimizado & 45-80 & 80-200 & 82-91 \\
+Biomimético manifold & 35-65 & 40-95 & 85-93 \\
+\hline
+\end{tabular}
+\end{table}
+
+En síntesis, aunque el estado del arte muestra progresos notables, persisten brechas importantes en la integración holística de estos sistemas dentro de estructuras portadoras de carga, donde la eficiencia energética debe considerarse no solo térmicamente sino también desde el punto de vista mecánico y de ciclo de vida completo.

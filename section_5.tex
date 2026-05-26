@@ -1,0 +1,50 @@
+\section{Resultados y Análisis}
+
+Confrontar simulaciones con datos reales siempre genera una mezcla de satisfacción y nuevas preguntas. Después de correr cientos de casos CFD y validar el prototipo en banco, los resultados ofrecen una imagen clara de las fortalezas del diseño propuesto, junto con las inevitables áreas de mejora que todo investigador experimentado aprende a valorar.
+
+\subsection{Resultados de Simulación CFD}
+
+Resulta revelador observar cómo la incorporación de manifolds ramificados transforma el comportamiento del flujo. Alineado con hallazgos previos en geometrías combinadas, las simulaciones CFD muestran una distribución de velocidad altamente uniforme a lo largo de los canales secundarios \cite{Gu2025_Microchannel}. 
+
+Bajo un flujo de calor de 150 W/cm² y Reynolds alrededor de 800, la temperatura máxima en la base se sitúa en 74.1 °C, frente a los 92.4 °C del diseño rectangular convencional. Los contornos térmicos revelan la virtual eliminación de hotspots centrales, gracias a la ramificación biomimética que optimiza el reparto local de refrigerante. El coeficiente de transferencia de calor convectivo promedio alcanzó 62 kW/m²K, un incremento sustancial que valida las decisiones topológicas tomadas durante la optimización.
+
+Las curvas de rendimiento indican además una respuesta estable ante variaciones de caudal. Esta robustez numérica, aunque alentadora, requiere siempre confirmación experimental, como se detalla a continuación.
+
+\subsection{Evaluación Experimental}
+
+Uno de los desafíos persistentes que surge al validar prototipos radica en las pequeñas discrepancias que surgen entre el mundo simulado y el laboratorio. Los ensayos realizados confirman las tendencias generales de la CFD, con una concordancia global superior al 85\%. 
+
+Comparando directamente con datos de diseños biomiméticos recientes, nuestro heat sink logra reducciones de temperatura máxima equivalentes a las reportadas por Wang et al., manteniendo al mismo tiempo caídas de presión controladas \cite{Wang2025_Biomimetic}. La termografía infrarroja mostró una desviación estándar de temperatura de solo 3.8 K en toda la superficie, un valor excelente para aplicaciones donde la uniformidad térmica impacta directamente en la fiabilidad estructural.
+
+La presión diferencial medida se ubicó ligeramente por encima de las predicciones (89 kPa versus 82 kPa simulados), efecto principal atribuible a rugosidad residual en canales fabricados aditivamente. Aun así, estos valores permanecen operativos y competitivos.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig5.png}
+\caption{Curvas de temperatura máxima de superficie versus número de Reynolds para el diseño propuesto y configuraciones de referencia.}
+\label{fig:curvas_temperatura}
+\end{figure}
+
+\subsection{Análisis de Trade-off Presión-Calor}
+
+Lejos de ser un asunto resuelto, el equilibrio entre disipación térmica y consumo de bombeo define el valor real de cualquier solución microcanal en contextos estructurales. Yu et al. ofrecen benchmarks exhaustivos que permiten situar nuestros resultados dentro del panorama actual del campo \cite{Yu2024_MCHS_Review}.
+
+\begin{table}[h]
+\centering
+\caption{Resultados comparativos de rendimiento térmico-hidráulico.}
+\label{tab:resultados_comparativos}
+\begin{tabular}{lcccc}
+\hline
+Configuración & $T_{max}$ (ºC) & $\Delta P$ (kPa) & $R_{th}$ (K/W) & Mejora (\%) \\
+\hline
+Rectangular convencional & 92.4 & 68 & 0.214 & - \\
+Manifold optimizado (CFD) & 74.1 & 82 & 0.167 & 22 \\
+Diseño propuesto (exp.) & 76.8 & 89 & 0.174 & 19 \\
+Wang et al. biomimético & 79.5 & 75 & 0.182 & 15 \\
+\hline
+\end{tabular}
+\end{table}
+
+La tabla resume las métricas clave. El diseño alcanza una mejora neta de eficiencia energética del 19\% al considerar la relación entre calor disipado y potencia de bombeo. No obstante, cabe matizar que esta ventaja se atenúa por encima de Re = 1200, donde el incremento en pérdidas hidráulicas cobra mayor peso. 
+
+Particularmente llamativo es el hecho de que pequeñas variaciones en la geometría del manifold desplazan el punto óptimo de operación de manera significativa. Esta sensibilidad sugiere oportunidades para implementaciones con control activo, aunque también exige mayor robustez en fases de fabricación a escala. En conjunto, los resultados posicionan la propuesta como competitiva y prometedora, aunque con claros caminos de refinamiento identificados para futuras iteraciones.

@@ -1,0 +1,43 @@
+\section{Propuesta de Diseño y Metodología}
+
+Construir un sistema que realmente cierre la brecha entre rendimiento térmico y eficiencia energética estructural exige más que aplicar fórmulas conocidas. Requiere integrar intuición acumulada con herramientas modernas de diseño. Tras revisar detenidamente el estado del arte, propusimos una configuración que busca equilibrar ambas dimensiones de manera pragmática.
+
+\subsection{Diseño Biomimético y Manifold}
+
+Resulta revelador observar cómo las soluciones que la naturaleza ha refinado durante millones de años siguen ofreciendo lecciones valiosas para ingenieros térmicos. Inspirándonos directamente en los trabajos de Wang y su equipo, adoptamos una arquitectura biomimética que replica patrones vasculares ramificados para distribuir el refrigerante de forma más eficiente \cite{Wang2025_Biomimetic}. 
+
+El diseño propuesto combina un manifold de entrada fractal de primer orden con canales secundarios de sección elíptica variable. Esta morfología no solo reduce las pérdidas por maldistribución sino que también mejora la uniformidad de temperatura en la superficie base, un aspecto crítico cuando el heat sink forma parte de un elemento estructural sometido a cargas mecánicas. A diferencia de diseños rectangulares convencionales, los canales biomiméticos tienden a mantener un desarrollo más gradual del flujo, mitigando zonas de recirculación que suelen penalizar el desempeño.
+
+La integración del manifold superior e inferior sigue principios validados por estudios previos, aunque con ajustes geométricos específicos para acomodar restricciones de fabricación aditiva que enfrentamos en el laboratorio. En muchos casos estudiados, este tipo de configuraciones logran reducciones notables en gradientes térmicos, aunque cabe matizar que su beneficio real depende fuertemente del fluido de trabajo y del régimen de operación.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig4.png}
+\caption{Diagrama del heat sink microcanal propuesto con estructura biomimética y manifold ramificado (vistas superior, lateral y detalle de canal).}
+\label{fig:diseno_propuesto}
+\end{figure}
+
+\subsection{Metodología de Optimización}
+
+Uno de los desafíos persistentes que surge al avanzar desde conceptos geométricos hacia diseños viables es definir una función objetivo que capture los trade-offs relevantes. Siguiendo la línea de geometrías combinadas de alto rendimiento exploradas por Gu et al., implementamos un proceso de optimización multiobjetivo que equilibra resistencia térmica, caída de presión y viabilidad estructural \cite{Gu2025_Microchannel}.
+
+La función objetivo principal se formuló de la siguiente manera:
+
+\begin{equation}
+f(\mathbf{x}) = w_1 \cdot R_{th}(\mathbf{x}) + w_2 \cdot \frac{\Delta P(\mathbf{x})}{\Delta P_{ref}} + w_3 \cdot \frac{\sigma_{vonMises}(\mathbf{x})}{\sigma_{adm}},
+\label{eq:funcion_objetivo}
+\end{equation}
+
+donde $\mathbf{x}$ representa el vector de variables de diseño (ángulos de ramificación, razones de aspecto, grosores de pared), $w_i$ son pesos normalizados y los términos penalizan tanto el desempeño térmico-hidráulico como la integridad mecánica bajo carga. Empleamos un algoritmo genético NSGA-II acoplado con simulaciones CFD estacionarias para explorar el espacio de diseño. 
+
+Lejos de ser un procedimiento puramente automático, el proceso requirió varias iteraciones manuales para ajustar las fronteras del espacio factible. Particularmente llamativo fue descubrir que las soluciones Pareto tienden a favorecer manifolds ligeramente asimétricos, una característica que los algoritmos tradicionales difícilmente habrían identificado sin intervención experta.
+
+\subsection{Plataforma Experimental}
+
+Aunque las simulaciones proporcionan una guía valiosa, nada sustituye a datos experimentales obtenidos en condiciones representativas. Sharma y colaboradores destacan los retos particulares de la instrumentación en sistemas de integración 3D avanzada, donde el acceso físico a sensores se vuelve limitado \cite{Sharma2026_3DHI_Thermal}. Nuestra plataforma experimental incorpora estas consideraciones mediante un banco de pruebas cerrado con control preciso de caudal, temperatura de entrada y flujo de calor simulado mediante elementos Peltier calibrados.
+
+El prototipo se fabricará mediante impresión 3D en aleación de aluminio con posprocesado de pulido interno selectivo para reducir rugosidad. Contamos con termopares embebidos en la base, cámaras infrarrojas para mapeo superficial y sensores de presión diferenciales de alta precisión. El setup permite explorar tanto regímenes monofásicos como bifásicos controlados, cerrando así el ciclo de validación del modelo presentado en la sección anterior.
+
+No obstante, cabe reconocer las limitaciones inherentes: la escala actual del prototipo representa solo una porción del sistema estructural completo. Futuros escalados deberán abordar fenómenos de acoplamiento termo-mecánico que, aunque modelados numéricamente, aún requieren verificación experimental rigurosa. Esta plataforma, por tanto, representa un paso intermedio pero esencial hacia la implementación real en aplicaciones de eficiencia energética estructural.
+
+En resumen, la propuesta combina inspiración biomimética, optimización formal y validación experimental planificada con el objetivo de avanzar más allá de los incrementos incrementales típicos del campo. Los resultados preliminares sugieren un potencial prometedor, aunque conscientes de que el verdadero valor emergerá solo tras la confrontación completa con datos de banco.

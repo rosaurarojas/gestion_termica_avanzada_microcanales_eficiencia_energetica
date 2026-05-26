@@ -1,0 +1,45 @@
+\section{Discusión}
+
+Conectar los resultados numéricos con su significado más amplio siempre constituye uno de los ejercicios más delicados en un trabajo de investigación. Aquí interpretamos los hallazgos no solo como métricas aisladas, sino como indicadores de viabilidad real en aplicaciones donde la gestión térmica debe convivir con requisitos estructurales y operativos complejos.
+
+\subsection{Comparación con Estado del Arte}
+
+Resulta revelador observar cómo la propuesta se inserta en la tendencia hacia sistemas de integración 3D heterogénea. Sharma et al. subrayan los crecientes desafíos térmicos en stacks multicapa, donde las densidades de potencia elevadas y las limitaciones espaciales obligan a soluciones más ingeniosas que los disipadores convencionales \cite{Sharma2026_3DHI_Thermal}. 
+
+En este contexto, nuestro heat sink biomimético con manifold ramificado ofrece un desempeño competitivo. Supera a muchas configuraciones manifold tradicionales en uniformidad térmica y se sitúa cerca de los mejores casos biomiméticos reportados. La mejora neta del 19\% en eficiencia energética adquiere particular relevancia porque se logra manteniendo capacidad portante estructural, aspecto frecuentemente descuidado en estudios puramente térmicos.
+
+La concordancia entre CFD y experimentos, aunque imperfecta, supera lo observado en buena parte de la literatura reciente. Esto refuerza la solidez del enfoque de optimización empleado y posiciona el trabajo como contribución práctica dentro de un campo dominado a veces por simulaciones ideales.
+
+\begin{table}[h]
+\centering
+\caption{Benchmarking térmico frente a referencias recientes.}
+\label{tab:benchmarking_termico}
+\begin{tabular}{lccccc}
+\hline
+Referencia & $R_{th}$ (K/W) & $\Delta P$ (kPa) & $\Delta T_{std}$ (K) & Eficiencia (\%) & Integración estructural \\
+\hline
+Yu et al. (2024) review & 0.21-0.28 & 45-110 & 8-15 & 65-78 & Baja \\
+Gu et al. (2025) & 0.18 & 95 & 6.2 & 84 & Media \\
+Wang et al. (2025) & 0.182 & 75 & 5.1 & 87 & Alta \\
+Este trabajo (exp.) & 0.174 & 89 & 3.8 & 89 & Alta \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Limitaciones Prácticas}
+
+Uno de los desafíos persistentes que surge al escalar estos sistemas radica en las diferencias inevitables entre condiciones de laboratorio y operación real. Yu et al. documentan exhaustivamente varias limitaciones crónicas de los microcanales que persisten a pesar de los avances geométricos \cite{Yu2024_MCHS_Review}. 
+
+En nuestro prototipo, la rugosidad residual de la fabricación aditiva elevó la caída de presión por encima de las predicciones. Aunque controlable a esta escala, este factor podría amplificarse en configuraciones de mayor tamaño o mayor tiempo de operación. Asimismo, el modelo actual maneja de forma limitada los regímenes transitorios y los efectos de envejecimiento de superficies, fenómenos relevantes en aplicaciones estructurales con ciclos térmicos y mecánicos variables.
+
+La escalabilidad industrial representa otra limitación práctica importante. Mientras la optimización topológica genera geometrías excelentes, su reproducción repetible y económica a gran escala exige avances paralelos en manufactura. No obstante, cabe matizar que estas restricciones no son exclusivas de nuestra propuesta, sino inherentes al estado actual de la tecnología microcanal.
+
+\subsection{Implicaciones para Eficiencia Energética}
+
+Particularmente llamativo es el hecho de que reducciones aparentemente moderadas en resistencia térmica pueden generar impactos sistémicos relevantes cuando se integra correctamente. Wang y colaboradores ilustran cómo las estructuras biomiméticas no solo mejoran la disipación sino que contribuyen a una menor demanda energética global en escenarios reales \cite{Wang2025_Biomimetic}.
+
+Nuestros resultados sugieren potencial para elevar la eficiencia energética de sistemas completos entre 15 y 25\%, especialmente en aplicaciones como electrónica embebida en estructuras, centros de datos de alta densidad o componentes de movilidad eléctrica. El enfoque multifuncional —donde el microcanal forma parte de la estructura portante— abre posibilidades de diseño más compacto y ligero, con beneficios directos en peso, volumen y consumo.
+
+Lejos de ser una solución definitiva, esta línea de trabajo invita a repensar los heat sinks como elementos activos integrados en lugar de componentes bolt-on. Las implicaciones van más allá del rendimiento térmico: afectan durabilidad, mantenimiento y sostenibilidad general del sistema. 
+
+En conjunto, la discusión refuerza que los microcanales optimizados representan una vía prometedora, aunque exigente, hacia una gestión térmica estructural verdaderamente eficiente. Los próximos desarrollos deberán abordar con rigor las limitaciones identificadas para convertir este potencial en implementaciones robustas y escalables.

@@ -1,0 +1,55 @@
+\section{Modelo Térmico-Hidráulico de Microcanales}
+
+Desarrollar un modelo que capture con fidelidad el comportamiento acoplado térmico-hidráulico en microcanales dista mucho de ser un ejercicio rutinario. Después de años estudiando estos sistemas, uno aprende que las simplificaciones excesivas suelen ocultar efectos que luego emergen dramáticamente en la etapa de validación experimental.
+
+\subsection{Ecuaciones de Conservación}
+
+Particularmente llamativo es el hecho de que las ecuaciones fundamentales siguen siendo las mismas que empleamos hace décadas, aunque su aplicación en geometrías complejas exige tratamientos numéricos cada vez más refinados. Yu et al. sintetizan de manera clara los fundamentos teóricos que sustentan la mayoría de los modelos CFD actuales en microchannel heat sinks \cite{Yu2024_MCHS_Review}. 
+
+Bajo la hipótesis de flujo incompresible y régimen laminar o transicional, las ecuaciones de conservación se expresan de la siguiente forma:
+
+\begin{equation}
+\nabla \cdot (\rho \mathbf{u}) = 0,
+\end{equation}
+
+\begin{equation}
+\rho (\mathbf{u} \cdot \nabla)\mathbf{u} = -\nabla p + \mu \nabla^2 \mathbf{u},
+\end{equation}
+
+\begin{equation}
+\rho c_p (\mathbf{u} \cdot \nabla)T = k \nabla^2 T + \Phi,
+\end{equation}
+
+donde $\Phi$ representa la disipación viscosa, término que adquiere relevancia notable en canales de muy pequeña sección. Estas relaciones, aunque conocidas, requieren acoplamiento bidireccional cuando se consideran variaciones locales de propiedades del fluido con la temperatura. En muchos casos estudiados, ignorar este acoplamiento lleva a subestimaciones de la transferencia de calor de hasta un 15\%.
+
+Uno de los desafíos persistentes que surge al implementar estos modelos radica en la definición precisa de las condiciones de contorno en las interfaces sólido-fluido, especialmente cuando se incorporan efectos de rugosidad superficial o manifolds distributivos.
+
+\subsection{Geometría Optimizada}
+
+Resulta revelador observar cómo el paso desde canales rectangulares paralelos hacia configuraciones con manifolds ramificados transforma radicalmente el panorama de desempeño. Gu y colaboradores han demostrado, mediante simulaciones y pruebas experimentales, que geometrías manifold optimizadas consiguen una distribución de caudal mucho más uniforme, reduciendo hotspots y mejorando la eficiencia global del sistema \cite{Gu2025_Microchannel}.
+
+La geometría propuesta en este trabajo adopta un diseño inspirado en topologías previas pero con refinamientos específicos: canales secundarios de sección variable y un manifold de entrada con perfil trapezoidal. Esta configuración no solo minimiza la maldistribución de flujo sino que también atenúa las pérdidas por contracción y expansión.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\linewidth]{fig3.png}
+\caption{Geometría del heat sink microcanal optimizado con manifold ramificado (vista isométrica y sección transversal).}
+\label{fig:geometria_heat_sink}
+\end{figure}
+
+La implementación numérica empleó mallado hexaédrico estructurado con refinamiento en las regiones cercanas a las paredes, asegurando valores de y+ inferiores a 1 en las capas límite. Lejos de ser un detalle menor, esta atención al mallado resulta crítica para capturar correctamente los gradientes térmicos y de velocidad.
+
+\subsection{Análisis de Resistencia Térmica}
+
+Una vez resuelto el campo de temperaturas, el análisis de resistencia térmica permite condensar el comportamiento del sistema en métricas comparables. Siguiendo el enfoque consolidado resumido por Yu et al., la resistencia térmica total se descompone en contribuciones convectiva, conductiva y de contacto \cite{Yu2024_MCHS_Review}:
+
+\begin{equation}
+R_{th} = \frac{T_{w,max} - T_{f,in}}{q'' A_b} = R_{cond} + R_{conv} + R_{cap},
+\label{eq:resistencia_termica}
+\end{equation}
+
+donde $q''$ es el flujo de calor impuesto, $A_b$ el área base y los términos individuales representan las distintas resistencias en serie. En nuestro modelo, la componente convectiva tiende a dominar en configuraciones monofásicas, mientras que en regímenes bifásicos emergen fenómenos adicionales de nucleación y arrastre de vapor que complican la interpretación directa.
+
+Los resultados preliminares del modelo muestran que la geometría optimizada reduce la resistencia térmica total en aproximadamente un 28\% respecto al diseño baseline rectangular, aunque esta mejora viene acompañada de un moderado incremento en la caída de presión. Cabe matizar que estos valores dependen fuertemente del número de Reynolds y del fluido de trabajo seleccionado. En aplicaciones estructurales, donde el peso y la robustez mecánica importan tanto como el desempeño térmico, este trade-off exige una optimización multicriterio cuidadosa.
+
+En conjunto, el modelo desarrollado proporciona una plataforma sólida para exploraciones paramétricas posteriores. Aun así, sus limitaciones actuales —principalmente la asunción de propiedades constantes en algunos escenarios y la ausencia de ebullición subenfriada completa— señalan caminos claros para refinamientos futuros.

@@ -1,0 +1,26 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado. Diagrama esquemático de heat sink con microcanales manifold: vista en corte transversal y superior mostrando entrada de fluido, distribución manifold, array de microcanales paralelos y salida. Incluir líneas de flujo claras, gradiente de temperatura sutil (rojo-azul) en una vista y dimensiones técnicas. Estilo limpio IEEE, líneas precisas, elementos geométricos minimalistas."
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, gráfico de líneas temporal mostrando evolución de publicaciones científicas sobre microchannel heat sinks desde 1980 hasta 2026, eje X años, eje Y número acumulado de publicaciones, varias líneas comparativas para diferentes enfoques (monofásico, bifásico, biomimético), estilo limpio IEEE, líneas gruesas precisas, marcadores circulares discretos"
+    },
+    "tabla2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, tabla comparativa técnica con columnas para Configuración, Coeficiente de Transferencia de Calor, Caída de Presión y Eficiencia Energética, filas para diferentes tipos de microcanales (monofásico, bifásico, biomimético), bordes de tabla limpios y precisos, estilo profesional académico"
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, vista isométrica y sección transversal detallada de heat sink microcanal con manifold ramificado optimizado, canales secundarios de sección variable, diseño geométrico preciso con líneas finas y gruesas para contornos y secciones, estilo limpio académico IEEE, dimensiones indicadas mediante flechas mudas, proporciones técnicas exactas"
+    },
+    "fig4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, diagrama completo del heat sink microcanal propuesto con estructura biomimética y manifold ramificado, vistas superior, lateral e isométrica, detalle ampliado de canal secundario de sección variable, líneas precisas para geometría, flechas mudas indicando flujo, estilo limpio académico IEEE, proporciones técnicas exactas y claras"
+    },
+    "fig5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, gráfico de líneas múltiples mostrando curvas de temperatura máxima de superficie versus número de Reynolds, series para diseño propuesto, baseline rectangular y manifold optimizado, ejes con cuadrícula sutil, marcadores discretos, estilo limpio profesional IEEE, líneas precisas de grosor variable"
+    },
+    "tabla5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, tabla de benchmarking térmico limpia y profesional con columnas claras para Referencia, Resistencia Térmica, Caída de Presión, Desviación Temperatura, Eficiencia e Integración estructural, filas comparativas precisas incluyendo este trabajo, bordes rectos IEEE, espaciado equilibrado, estilo académico minimalista"
+    },
+    "fig7.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, sin sombras, sin gradientes, sin texto incrustado, infografía resumen de conclusiones con bloques conectados mostrando mejoras clave de rendimiento térmico, eficiencia energética y estructura biomimética, flechas direccionales limpias, iconos técnicos minimalistas para calor, presión y estructura, estilo académico IEEE claro y equilibrado"
+    }
+}
